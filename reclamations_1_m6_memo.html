@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fiche mémo — Délais, médiateur et trace écrite</title>
+<style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+.chaine{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:16px 0}
+.chaine .ch{background:#fff;border:1px solid var(--filet);border-radius:20px;padding:6px 13px;font-size:13.8px;font-weight:700;color:var(--prune-fonce)}
+.chaine .ch:first-child{background:var(--prune-clair)}
+.chaine .ch:last-child{background:#FBF4F4;color:var(--ko);border-color:#EBCFCF}
+.chaine .fl{color:var(--accent);font-weight:800}
+.dial{margin:14px 0}
+.rep{display:grid;grid-template-columns:120px 1fr;gap:4px 14px;padding:10px 0;border-bottom:1px solid var(--filet)}
+.rep .qui{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--prune-fonce);padding-top:2px}
+.rep.cli .qui{color:var(--gris-moyen)}
+.rep .txt{font-size:15.2px}
+.rep.cli .txt{font-style:italic}
+.rep .com{grid-column:2;font-size:13.6px;background:#FCF8F0;border-left:4px solid var(--amb);padding:6px 11px;border-radius:0 6px 6px 0;color:#6B4E12}
+@media(max-width:640px){.rep{grid-template-columns:1fr}.rep .com{grid-column:1}}
+@media print{.rep,.enc,table,.tri{break-inside:avoid}h2{break-after:avoid}}
+@media(max-width:640px){table{font-size:13.2px}th,td{padding:6px 7px;overflow-wrap:anywhere}.carte{padding:14px 12px}}
+</style>
+</head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">Gestion des réclamations <span>/</span> Séquence 6 — Solutionner, s’engager et tracer</div><h1>Délais, médiateur et trace écrite</h1><p class="sous">Fiche mémo</p>
+</div></header>
+<div class="wrap">
+<a class="dl" href="reclamations_1_m6_memo.pdf" download>⬇ Télécharger la fiche mémo (PDF)</a>
+<h2><span class="num">1 ·</span>Choisir la solution</h2>
+<div class="carte">
+<table><thead><tr><th>Je peux…</th><th>Quand</th></tr></thead><tbody><tr><td>réparer</td><td>le service ou le produit peut être remis en état</td></tr><tr><td>remplacer ou compléter</td><td>l’article est abîmé, incomplet ou perdu</td></tr><tr><td>rembourser</td><td>le client a payé à tort, ou ne veut plus attendre un achat non livré</td></tr><tr><td>faire un geste commercial</td><td>rien n’est dû, mais je veux garder la confiance du client</td></tr><tr><td>expliquer</td><td>l’engagement a été tenu</td></tr><tr><td>transmettre</td><td>la décision dépasse ce que j’ai le droit de décider</td></tr></tbody></table>
+<div class="enc"><span class="t">À retenir</span>Rendre ce qui est dû n’est pas un geste commercial. Je ne promets que ce que je peux décider.</div>
+</div>
+<h2><span class="num">2 ·</span>S’engager</h2>
+<div class="carte">
+<p><b>Qui</b> fait <b>quoi</b>, <b>quand</b>, et par quel <b>canal</b> le client est informé. Une promesse non tenue devient une nouvelle réclamation.</p>
+</div>
+<h2><span class="num">3 ·</span>Les délais et les recours</h2>
+<div class="carte">
+<table><thead><tr><th>Secteur</th><th>Avant le médiateur</th><th>Le médiateur</th></tr></thead><tbody><tr><td>Télécoms</td><td>Service clients : réponse sous <b>1 mois</b>. Puis service consommateurs, par écrit : réponse sous <b>1 mois</b> environ.</td><td>Médiateur des communications électroniques. Après ces deux niveaux, ou directement si le service clients n’a pas répondu en <b>2 mois</b>. Au plus tard <b>1 an</b> après la réclamation.</td></tr><tr><td>Énergie</td><td>Réclamation écrite au fournisseur, puis <b>2 mois</b> d’attente au plus.</td><td>Médiateur national de l’énergie. La réclamation écrite doit dater de <b>moins de 1 an</b>.</td></tr><tr><td>Vente en ligne</td><td>Réclamation écrite au vendeur.</td><td>Médiateur choisi par le vendeur, indiqué sur son site. Au plus tard <b>1 an</b> après la réclamation écrite.</td></tr></tbody></table>
+<p>La médiation est gratuite pour le consommateur.</p>
+</div>
+<h2><span class="num">4 ·</span>Vente en ligne : le colis</h2>
+<div class="carte">
+<ul>
+<li>Le vendeur est responsable de la commande jusqu’à la remise au client, même si le transporteur est en cause.</li>
+<li>En cas de vente annulée pour défaut de livraison, il rembourse toutes les sommes dans les <b>14 jours</b>.</li>
+</ul>
+</div>
+<h2><span class="num">5 ·</span>La note de suivi</h2>
+<div class="carte">
+<ol>
+<li>La date et le canal.</li>
+<li>Les faits et l’attente du client.</li>
+<li>Ce que j’ai fait ou décidé.</li>
+<li>Ce qui reste à faire : qui, quand.</li>
+</ol>
+<p>Pas de jugement sur le client, pas d’information personnelle inutile.</p>
+</div>
+<h2>Sources, vérifiées le 22 décembre 2026</h2>
+<div class="carte">
+<ul>
+<li>Télécoms : Arcep, « Comment résoudre un litige avec votre opérateur » ; Institut national de la consommation, « Mobile, fixe, accès à internet : vos recours ».</li>
+<li>Énergie : Médiateur national de l’énergie (energie-info.fr) ; service-public.gouv.fr ; Code de l’énergie, articles L122-1 et R122-1.</li>
+<li>Vente en ligne : Code de la consommation, articles L216-6, L216-7, L221-15, L612-1 et L612-2 ; Institut national de la consommation, « La livraison : vos droits et recours ».</li>
+</ul>
+</div>
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</div>
+</body></html>
